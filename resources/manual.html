@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Parsel kılavuzu</title>
+<style>
+  :root { --bg:#f6f6fa; --card:#fff; --text:#1b1b22; --sub:#5d5d6b; --accent:#5B6CFF; --line:#e5e5ee; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1c1c22; --card:#26262e; --text:#f2f2f6; --sub:#a6a6b4; --line:#33333d; } }
+  * { box-sizing:border-box }
+  body { margin:0; font:15px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif; background:var(--bg); color:var(--text); }
+  .wrap { display:grid; grid-template-columns:240px 1fr; max-width:1100px; margin:0 auto; gap:32px; padding:32px 24px; }
+  nav { position:sticky; top:24px; align-self:start; font-size:14px; }
+  nav a { display:block; padding:5px 10px; border-radius:6px; color:var(--sub); text-decoration:none; }
+  nav a:hover { background:var(--card); color:var(--text); }
+  h1 { font-size:32px; margin:0 0 4px; } h2 { margin-top:40px; font-size:21px; }
+  .lead { color:var(--sub); margin:0 0 24px; }
+  section .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 20px; margin:10px 0; }
+  .card h3 { margin:0 0 4px; font-size:16px; }
+  .card p { margin:0; color:var(--sub); }
+  kbd, code { font-family:Consolas,"Cascadia Mono",monospace; font-size:13px; background:var(--bg); border:1px solid var(--line); border-radius:5px; padding:1px 6px; }
+  pre { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; overflow:auto; font-size:13px; }
+  .tip { border-left:3px solid var(--accent); padding:8px 14px; background:var(--card); border-radius:6px; color:var(--sub); }
+  @media (max-width:800px) { .wrap { grid-template-columns:1fr } nav { position:static } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <strong>Parsel</strong>
+  <a href="#baslangic">1. İlk açılış</a>
+  <a href="#bolmeler">2. Bölme oluşturma ve düzenleme</a>
+  <a href="#sekmeler">3. Sekmeler: birleştir ve ayır</a>
+  <a href="#toplama">4. Başlığa toplama</a>
+  <a href="#gizleme">5. Çift tıklayarak gizle</a>
+  <a href="#ogeler">6. Öğelerle çalışma</a>
+  <a href="#kurallar">7. Sıralama kuralları</a>
+  <a href="#gorunum">8. Görünüm</a>
+  <a href="#yaslama">9. Yaslama ve hizalama</a>
+  <a href="#yedek">10. Anlık görüntü ve yedekler</a>
+  <a href="#ai">11. Yapay zekânıza yaptırın</a>
+  <a href="#sorun">12. Sorun giderme</a>
+</nav>
+<main>
+<h1>Parsel kılavuzu</h1>
+<p class="lead">Masaüstünüzü cam panellere (bölmelere) ayıran, sekmeli, sade bir masaüstü düzenleyici.</p>
+
+<section id="baslangic"><h2>1. İlk açılış</h2>
+<div class="card"><h3>Otomatik düzen</h3><p>Parsel ilk açıldığında ekranın sol kenarına dört bölme yerleştirir: <b>Masaüstü</b>, <b>Programlar</b>, <b>Klasörler</b> ve <b>Dosyalar ve belgeler</b>. Masaüstünüzdeki her şey türüne göre bunlara dağıtılır. Windows'un kendi masaüstü simgeleri gizlenir. Parsel kapatıldığında geri gelir.</p></div>
+<div class="card"><h3>Masaüstü bölmesi</h3><p>Hiçbir kurala uymayan öğeler ile Geri Dönüşüm Kutusu ve Bu bilgisayar gibi sistem simgeleri buraya gelir. Herhangi bir sekmeyi sağ tık → <i>Masaüstü bölmesi</i> ile bu göreve atayabilirsiniz.</p></div>
+<div class="card"><h3>Tepsi simgesi</h3><p>Sistem tepsisindeki Parsel simgesine tıklayınca ayarlar açılır. Sağ tık menüsünde yeni bölme, gizle/göster, yeniden tara ve çıkış seçenekleri bulunur.</p></div>
+</section>
+
+<section id="bolmeler"><h2>2. Bölme oluşturma ve düzenleme</h2>
+<div class="card"><h3>Yeni bölme</h3><p>Bir bölmenin başlığına ya da boş alanına sağ tıklayıp <i>Yeni bölme</i>'yi seçin. Seçili öğeleri sağ tık → <i>Şuraya taşı → Yeni bölmeye…</i> ile doğrudan yeni bir bölmeye de alabilirsiniz.</p></div>
+<div class="card"><h3>Taşıma ve boyutlandırma</h3><p>Başlıktan sürükleyerek taşıyın, kenarlardan veya köşelerden çekerek boyutlandırın. Ad değiştirmek için başlığa çift tıklayın.</p></div>
+<div class="card"><h3>Kilitleme</h3><p>Sağ tık → <i>Konumu ve boyutu kilitle</i>. Kilitli bölmede tıklama ve sağ tık yine çalışır.</p></div>
+<div class="card"><h3>Ekranın üstüne yaslama</h3><p>Sağ tık → <i>Ekranın üstüne yasla</i>. Bölme ekranın üst kenarına toplanır ve üzerine gelince çekmece gibi açılır.</p></div>
+</section>
+
+<section id="sekmeler"><h2>3. Sekmeler: birleştir ve ayır</h2>
+<div class="card"><h3>Birleştirme</h3><p>Bir bölmeyi başlığından tutup başka bir bölmenin başlığının üzerine sürükleyin. Hedef vurgulanır. Fareyi bırakınca iki bölme tek bölme olur, sürüklediğiniz bölme yeni bir sekmeye dönüşür.</p></div>
+<div class="card"><h3>Ayırma</h3><p>Bir sekmeyi başlık çubuğunun dışına (aşağı) sürükleyip masaüstünün boş bir yerine bırakın. Sekme ayrı bir bölme olur. Başka bir bölmenin başlığına bırakırsanız o bölmeye taşınır.</p></div>
+<div class="card"><h3>Sıralama ve geçiş</h3><p>Sekmeleri başlık içinde yatay sürükleyerek yeniden sıralayın. Başlık üzerinde fare tekerleği sekmeler arasında geçiş yapar. <i>Ayarlar → Genel → Üzerine gelince sekme değiştir</i> seçeneği açıksa, sekmenin üzerinde biraz beklemek yeterlidir.</p></div>
+</section>
+
+<section id="toplama"><h2>4. Başlığa toplama</h2>
+<div class="card"><h3>Topla / aç</h3><p>Başlıktaki ok düğmesine tıklayın. Bölme yalnızca başlık çubuğu olarak kalır. Üzerine gelince açılır, fare ayrılınca yeniden toplanır.</p></div>
+<div class="card"><h3>Alttakileri it</h3><p>Toplanmış bir bölme açılınca altındaki bölmeler aşağı kayar, kapanınca geri döner. Bu davranışı <i>Ayarlar → Genel</i>'den kapatabilir ya da açmak için tıklama zorunlu kılabilirsiniz.</p></div>
+</section>
+
+<section id="gizleme"><h2>5. Çift tıklayarak gizle</h2>
+<div class="card"><h3>Temiz masaüstü</h3><p>Masaüstünün boş bir yerine çift tıklayınca bütün bölmeler kaybolur, tekrar çift tıklayınca geri gelir. Görünür kalması gereken bölmeler için sağ tık → <i>Bölmeler gizlenince görünür kal</i>'ı seçin.</p></div>
+</section>
+
+<section id="ogeler"><h2>6. Öğelerle çalışma</h2>
+<div class="card"><h3>Açma ve seçme</h3><p>Çift tıklayarak açın. <kbd>Ctrl</kbd>+tıklama ile çoklu seçim yapın ya da boş alandan sürükleyerek alan seçin. <kbd>Ctrl</kbd>+<kbd>A</kbd> hepsini seçer.</p></div>
+<div class="card"><h3>Sürükle-bırak</h3><p>Öğeleri bölme içinde sıralamak veya başka bölmeye taşımak için sürükleyin. Gösterge çizgisi bırakılacak yeri gösterir. Gezgin'den bırakılan dosyalar bölmeye bağlantı olarak eklenir. Dosyanın kendisi yerinde kalır.</p></div>
+<div class="card"><h3>Kısayollar</h3><p><kbd>F2</kbd> yeniden adlandırır, <kbd>Delete</kbd> Geri Dönüşüm Kutusu'na taşır, <kbd>Enter</kbd> açar, <kbd>Ctrl</kbd>+fare tekerleği simge boyutunu değiştirir.</p></div>
+<div class="card"><h3>Bölmeden çıkar</h3><p>Öğe Masaüstü bölmesine döner. Zaten oradaysa yalnızca Windows masaüstünde görünür.</p></div>
+</section>
+
+<section id="kurallar"><h2>7. Sıralama kuralları</h2>
+<div class="card"><h3>Nasıl çalışır?</h3><p>Masaüstüne yeni bir dosya geldiğinde kurallar yukarıdan aşağı denenir. İlk eşleşen kural dosyayı hedef bölmeye koyar. Bir kural <b>tür</b> (program, klasör, belge, resim, sistem simgesi), <b>uzantı</b> (<code>.pdf, .docx</code>) veya <b>ad içerir</b> (ör. <code>fatura</code>) koşuluna bakabilir.</p></div>
+<div class="card"><h3>Şimdi uygula</h3><p><i>Ayarlar → Sıralama kuralları → Kuralları şimdi uygula</i> bütün masaüstünü kurallara göre yeniden dağıtır. Bundan önce otomatik olarak anlık görüntü alınır.</p></div>
+</section>
+
+<section id="gorunum"><h2>8. Görünüm</h2>
+<div class="card"><h3>Tema</h3><p><b>Fluent · Klasik</b> akrilik buzlu cam görünümü verir. <b>Sıvı Cam</b> daha saydamdır ve parlak kenarlıdır. Renk modu Windows'u izleyebilir ya da koyu/açık olarak sabitlenebilir.</p></div>
+<div class="card"><h3>Bölme başına ayarlar</h3><p>Opaklık (varsayılan, daha opak, tamamen saydam), renk tonu, başlık rengi ve boyutu, başlığı yalnızca üzerine gelince gösterme, simge boyutu ve aralığı, otomatik yükseklik. Bunları <i>Ayarlar → Bölmeler</i>'de ya da sağ tık menüsünde bulursunuz.</p></div>
+<div class="card"><h3>Simge tonu ve Bukalemun</h3><p>Tüm simgeleri tek bir renge yaklaştırabilir ya da doygunluklarını azaltıp duvar kağıdıyla kaynaşmalarını sağlayabilirsiniz.</p></div>
+</section>
+
+<section id="yaslama"><h2>9. Yaslama ve hizalama</h2>
+<div class="card"><h3>Mıknatıs gibi</h3><p>Bölmeyi taşırken veya boyutlandırırken diğer bölmelere, ekran kenarlarına ve ekranın orta çizgilerine yaslanır. Kesik çizgili kılavuzlar hizayı gösterir. Serbest taşımak için <kbd>Alt</kbd> tuşunu basılı tutun. Aradaki boşluğu <i>Bölmeler arası boşluk</i> ayarı belirler.</p></div>
+</section>
+
+<section id="yedek"><h2>10. Anlık görüntü ve yedekler</h2>
+<div class="card"><h3>Anlık görüntü</h3><p>Her bölmenin konumunu, boyutunu ve içeriğini kaydeder. İstediğiniz zaman tek tıkla geri yüklenir.</p></div>
+<div class="card"><h3>Otomatik yedek</h3><p>Her gün ilk açılışta yapılandırmanın bir kopyası alınır, son 10 gün saklanır. Dışa/içe aktarma ile kurulumunuzu başka bir bilgisayara taşıyabilirsiniz.</p></div>
+<div class="card"><h3>Birden çok ekran</h3><p>İki ekran arasındaki bütün bölmelerin yerini tek tıkla değiştirin.</p></div>
+</section>
+
+<section id="ai"><h2>11. Yapay zekânıza yaptırın</h2>
+<p>Parsel, <code>parsel-cli</code> adında bir komut satırı aracıyla gelir. Claude Code, Codex veya Cursor gibi bir ajana şunu söylemeniz yeterli:</p>
+<div class="tip">“Önce <code>parsel-cli describe</code> çalıştır, sonra PDF'lerimi Belgeler adlı bir bölmeye koy, simgeleri büyüt ve her bölmeye sıcak bir ton ver.”</div>
+<pre>parsel-cli describe                      # her şeyi açıklar: komutlar, ayarlar, mevcut düzen
+parsel-cli snapshot.save name="AI öncesi"
+parsel-cli fence.create name="Belgeler" x=320 y=40 w=320 h=260
+parsel-cli rules.add field=ext value=".pdf" to="Belgeler"
+parsel-cli rules.apply
+parsel-cli fence.set fence="Belgeler" key=icon_size value=large
+parsel-cli fence.set fence="Belgeler" key=tint value="#F7630C"
+parsel-cli set key=theme value=glass</pre>
+<p>Parsel çalışıyorsa değişiklikler anında görünür. Çalışmıyorsa yapılandırma dosyası güncellenir ve değişiklikler bir sonraki açılışta uygulanır. Çıktı her zaman JSON'dur.</p>
+</section>
+
+<section id="sorun"><h2>12. Sorun giderme</h2>
+<div class="card"><h3>Masaüstü simgelerim kayboldu</h3><p><i>Ayarlar → Hakkında → Windows masaüstü simgelerini göster</i>'e tıklayın ya da masaüstüne sağ tık → Görünüm → Masaüstü simgelerini göster'i seçin.</p></div>
+<div class="card"><h3>Bölmeler yavaş sürükleniyor</h3><p><i>Ayarlar → Genel → Arka plan bulanıklığı</i>'nı kapatın.</p></div>
+<div class="card"><h3>Yapılandırma nerede?</h3><p><code>%APPDATA%\Parsel\config.json</code>. Yedekler aynı klasördeki <code>backups</code> klasöründedir.</p></div>
+</section>
+</main>
+</div>
+</body>
+</html>
